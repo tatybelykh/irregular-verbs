@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f4f8">
-  <meta name="description" content="Тренажёр английских неправильных глаголов. Короткие раунды на формы, устный дрилл, интервью и истории.">
+  <meta name="description" content="Тренажёр английских неправильных глаголов. Короткие раунды на формы, сборка фраз, личные примеры, интервью и истории.">
   <title>Irregular Verbs · ВСЛУХ Lexically</title>
   <style>
 :root {
@@ -135,6 +135,16 @@ button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
   border-radius: 20px;
   background: var(--surface);
 }
+.student-controls {
+  margin-bottom: .85rem;
+  padding-bottom: .85rem;
+  border-bottom: 1px solid var(--line);
+}
+.student-controls > label { display: block; margin: 0 .5rem .3rem; font-size: 1rem; font-weight: 740; }
+.student-controls select { min-height: 42px; font-size: .92rem; }
+.student-actions { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .42rem; }
+.student-action { min-height: 39px; padding: .38rem .55rem; font-size: .84rem; }
+.student-notice { margin-top: .45rem; color: var(--negative); font-size: .87rem; }
 .pack-panel h2 { margin: 0 .5rem .7rem; font-size: 1rem; font-weight: 740; }
 .pack-list { display: grid; gap: 6px; }
 .pack-button {
@@ -162,7 +172,7 @@ button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
 .review-button span { flex: 0 0 auto; display: grid; place-items: center; min-width: 1.5rem; min-height: 1.5rem; border-radius: 99px; background: #f4deaa; }
 
 .exercise { min-width: 0; overflow: clip; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: 0 4px 12px #45233c06; }
-.mode-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; padding: .55rem; border-bottom: 1px solid var(--line); background: #fcf9fd; }
+.mode-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; padding: .55rem; border-bottom: 1px solid var(--line); background: #fcf9fd; }
 .mode-nav button { position: relative; min-height: 46px; padding: .45rem .3rem; border: 1px solid transparent; background: none; color: var(--muted); border-radius: 11px; font-size: .98rem; line-height: 1.24; font-weight: 680; }
 .mode-nav button:hover { background: #f6eef7; color: var(--plum-deep); }
 .mode-nav button[aria-pressed="true"] { border-color: #e8d3ec; background: var(--plum-soft); color: var(--plum-deep); }
@@ -215,15 +225,49 @@ input:disabled { background: #f7f3f8; opacity: 1; color: var(--ink); }
 .result-card p { color: var(--muted); }
 .result-card .action-row { margin-top: .25rem; }
 
-.drill-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem .8rem; color: var(--muted); }
-.drill-title strong { color: var(--plum-deep); font: 500 clamp(1.9rem, 3vw, 2.5rem)/1.05 var(--serif); }
-.cues { margin: .8rem 0 0; padding: 0; list-style: none; display: grid; gap: .52rem; }
-.cues li { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: .5rem; padding: .55rem .65rem; background: white; border: 1px solid #e9ddeb; border-radius: 9px; }
-.cues strong { color: var(--plum); }
-.cues span[aria-hidden] { color: #82628e; }
-.model-list { margin: .3rem 0 0; padding-inline-start: 1.15rem; }
-.model-list li + li { margin-top: .22rem; }
-.repeat-note { margin-top: .65rem; font-size: .92rem; color: var(--muted); }
+.match-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: .85rem;
+}
+.match-column { display: grid; min-width: 0; gap: .48rem; }
+.match-column h3 { margin: 0 0 .1rem; color: var(--muted); font-size: .9rem; font-weight: 720; }
+.match-card {
+  position: relative;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 3.65rem;
+  padding: .48rem .7rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.match-card[aria-pressed="true"] { border-color: var(--plum); background: var(--plum-soft); box-shadow: inset 0 0 0 1px var(--plum); }
+.match-card.match-wrong { border-color: #e7bbab; background: var(--negative-bg); color: var(--negative); }
+.match-card:disabled { border-color: #a7ccb5; background: var(--positive-bg); color: var(--positive); cursor: default; opacity: 1; }
+.match-text { display: block; font-size: 1rem; }
+.match-meaning { display: block; margin-top: .13rem; color: var(--muted); font-size: .88rem; font-weight: 400; }
+.match-check { flex: 0 0 auto; align-self: flex-start; font-size: 1rem; }
+.match-results { display: grid; gap: .55rem; margin: .15rem 0; padding: 0; list-style: none; }
+.match-results li { padding: .5rem .7rem; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+.match-results .match-text { font-weight: 670; }
+.match-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.personal-tense { margin-bottom: .95rem; }
+.personal-sentence { margin-top: 0; line-height: 1.55; }
+.personal-gap {
+  display: inline-block;
+  vertical-align: baseline;
+  width: clamp(5rem, 27vw, 8rem);
+  margin: .08rem .14rem;
+  padding: .18rem .4rem;
+  text-align: center;
+  font: 680 1.05rem/1.1 var(--body);
+}
+.personal-gap[aria-invalid="true"] { border-color: #b9634d; }
+.personal-base { color: var(--plum-deep); font: 680 .93rem/1.15 var(--body); white-space: nowrap; }
 
 .speech-prompt .sentence { margin-top: 0; }
 .follow-up { margin-top: .55rem; color: #54465c; }
@@ -236,6 +280,23 @@ input:disabled { background: #f7f3f8; opacity: 1; color: var(--ink); }
 .linkers { margin-top: .6rem; color: var(--muted); }
 .linkers span { color: var(--plum-deep); font-style: italic; }
 .footer { padding: 1.25rem 0 1.75rem; color: var(--muted); font-size: .84rem; }
+
+.student-dialog {
+  width: min(420px, calc(100% - 32px));
+  padding: 1.2rem;
+  border: 1px solid var(--plum-border);
+  border-radius: 17px;
+  color: var(--ink);
+  background: var(--surface);
+  box-shadow: 0 16px 70px #27162f38;
+}
+.student-dialog::backdrop { background: #2a143b78; }
+.student-dialog h2 { margin-bottom: .55rem; color: var(--plum-deep); font-size: 1.28rem; }
+.student-dialog .field-label { display: block; margin-bottom: .25rem; }
+.student-dialog .action-row { justify-content: flex-end; }
+.student-dialog p { overflow-wrap: anywhere; }
+.button-danger { background: var(--negative); color: white; }
+.button-danger:hover { background: #682b1c; }
 
 .bank-dialog {
   width: min(720px, calc(100% - 30px));
@@ -294,13 +355,19 @@ input:disabled { background: #f7f3f8; opacity: 1; color: var(--ink); }
   .pack-panel, .exercise { border-radius: 15px; }
   .pack-panel { padding: .65rem .6rem; }
   .pack-panel h2 { margin: 0 .3rem .4rem; }
+  .student-controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .35rem; margin-bottom: .55rem; padding-bottom: .6rem; }
+  .student-controls > label, .student-controls > p { grid-column: 1 / -1; margin: 0 .3rem; }
+  .student-actions { margin-top: 0; }
+  .student-action { min-height: 42px; padding-inline: .43rem; }
   .pack-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .27rem; }
   .pack-button { padding: .32rem .38rem; min-height: 48px; }
   .pack-button:last-child { grid-column: span 2; }
   .pack-range { font-size: .86rem; white-space: nowrap; }
   .pack-caption, .pack-count { font-size: .77rem; }
   .review-button { margin-top: .5rem; min-height: 40px; }
-  .mode-nav button { min-height: 42px; }
+  .mode-nav button { min-height: 42px; padding-inline: .14rem; font-size: .88rem; }
+  .match-grid { gap: .55rem; }
+  .match-card { padding-inline: .48rem; }
   .activity { padding: 1rem .78rem 1.15rem; }
   .prompt { padding: .8rem .72rem; }
   .footer { padding-top: .75rem; }
@@ -351,7 +418,18 @@ input:disabled { background: #f7f3f8; opacity: 1; color: var(--ink); }
     </header>
 
     <div class="workspace">
-      <aside class="pack-panel" aria-labelledby="pack-title">
+      <aside class="pack-panel" aria-label="Настройки тренажёра">
+        <section class="student-controls" aria-labelledby="student-label">
+          <label for="student-select" id="student-label">Ученик</label>
+          <span class="select-wrap"><select id="student-select"></select></span>
+          <div class="student-actions">
+            <button class="button button-outline student-action" id="add-student" type="button"
+              aria-haspopup="dialog" aria-label="Добавить ученика">Добавить</button>
+            <button class="button button-subtle student-action" id="delete-student" type="button"
+              aria-haspopup="dialog" aria-label="Удалить выбранного ученика" hidden>Удалить</button>
+          </div>
+          <p class="student-notice" id="student-notice" role="status" hidden></p>
+        </section>
         <h2 id="pack-title">Набор глаголов</h2>
         <div class="pack-list" id="part-list"></div>
         <button class="button review-button" id="review-button" type="button" hidden>
@@ -362,7 +440,8 @@ input:disabled { background: #f7f3f8; opacity: 1; color: var(--ink); }
       <section class="exercise" aria-label="Тренажёр">
         <nav class="mode-nav" id="mode-nav" aria-label="Тип задания">
           <button type="button" data-mode="forms" aria-pressed="true">Формы</button>
-          <button type="button" data-mode="drill" aria-pressed="false">Устный дрилл</button>
+          <button type="button" data-mode="chunks" aria-pressed="false">Чанки</button>
+          <button type="button" data-mode="drill" aria-pressed="false">О себе</button>
           <button type="button" data-mode="speech" aria-pressed="false">В речь</button>
         </nav>
         <div id="activity" class="activity" tabindex="-1">
@@ -375,6 +454,30 @@ input:disabled { background: #f7f3f8; opacity: 1; color: var(--ink); }
       Фразы и иллюстрация из карточек <span lang="en">Tom and His Cat</span> · <span lang="en">Katerina Stashevskaya</span>
     </footer>
   </main>
+
+  <dialog id="student-add-dialog" class="student-dialog" aria-labelledby="student-add-title">
+    <form id="student-add-form">
+      <h2 id="student-add-title">Добавить ученика</h2>
+      <label class="field-label" for="student-name">Имя или псевдоним</label>
+      <input id="student-name" type="text" autocomplete="off" maxlength="40" required aria-describedby="student-name-error">
+      <p class="student-notice" id="student-name-error" role="alert" hidden></p>
+      <div class="action-row">
+        <button class="button button-outline" id="student-add-cancel" type="button">Отмена</button>
+        <button class="button button-primary" type="submit">Добавить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="student-delete-dialog" class="student-dialog" aria-labelledby="student-delete-title"
+    aria-describedby="student-delete-description">
+    <h2 id="student-delete-title">Удалить ученика?</h2>
+    <p id="student-delete-description">Профиль «<strong id="student-delete-name"></strong>» и его сохранённый прогресс будут удалены.</p>
+    <p class="student-notice" id="student-delete-error" role="alert" hidden>Не удалось удалить профиль. Попробуй ещё раз.</p>
+    <form method="dialog" class="action-row">
+      <button class="button button-outline" id="student-delete-cancel" type="submit">Отмена</button>
+      <button class="button button-danger" id="student-delete-confirm" type="button">Удалить</button>
+    </form>
+  </dialog>
 
   <dialog id="bank-dialog" class="bank-dialog" aria-labelledby="bank-title">
     <div class="bank-header">
@@ -1665,6 +1768,486 @@ const STORIES_BY_PART = [
   ]
 ];
 
+// Keep common alternatives such as 'go home' and 'get home' out of the same round.
+const CHUNK_ROUNDS_BY_PART = [
+  [
+    ['be late for class', 'beat a friend at chess', 'bend your knees', 'blow out the candles', 'bring someone a glass of water'],
+    ['become popular', 'begin to laugh', 'I bet it will rain.', 'bite an apple', 'break your phone'],
+    ['beat eggs', 'begin to draw', 'be hungry', 'blow up a balloon', 'bite your tongue'],
+    ['become friends', 'bend down to pick up a ball', 'blow your nose', 'bring some food', 'I bet my cat can do it.']
+  ],
+  [
+    ['draw well / badly', 'drink tea', 'fall asleep', 'feed the birds', 'find your keys'],
+    ['dream of becoming a doctor', 'drive someone home', 'eat vegetables', 'feel tired', 'fight for your rights'],
+    ['drive to work', 'eat breakfast / lunch / dinner', 'fall off a bike', 'feed the baby', 'feel cold'],
+    ['draw a line', 'dream of travelling the world', 'drink a glass of milk', 'fight with your brother', 'fall out of a tree']
+  ],
+  [
+    ['fly to London', 'forget to do your homework', 'freeze with fear', 'have a shower', 'hang out with friends'],
+    ['forgive a friend', 'give someone a hand', 'grow vegetables', 'go to bed', 'fly a plane'],
+    ['get tired', 'hang a picture on the wall', 'forgive someone for breaking your phone', 'give someone a hug', 'go shopping'],
+    ['freeze with fear', 'forget your keys', 'give someone a present', 'grow taller', 'hang your coat on a hook']
+  ],
+  [
+    ['hear a noise', 'hide behind a tree', 'hit the ball', 'keep your promise', 'learn to swim'],
+    ['hold an umbrella', 'hurt your ankle', 'know each other well', 'lay the table', 'learn to play the guitar'],
+    ['lead a horse', 'hear the doorbell', 'hit the target', 'hide under the bed', 'lay an egg'],
+    ['know the answer', 'hold hands', 'hurt someone’s feelings', 'keep a diary', 'lay a blanket on the grass']
+  ],
+  [
+    ['blow out the candles', 'feed the birds', 'go shopping', 'hear the doorbell', 'feel tired'],
+    ['be late for class', 'drink tea', 'fly a kite', 'keep your promise', 'bend your knees'],
+    ['begin to laugh', 'drive someone home', 'grow vegetables', 'hit the target', 'hold an umbrella'],
+    ['beat a friend at chess', 'dream of travelling the world', 'forget to do your homework', 'lay the table', 'freeze with fear']
+  ]
+];
+
+const MIXED_PERSONAL_VERBS = {
+  past: ['bring', 'fall', 'forget', 'go', 'learn'],
+  perfect: ['bring', 'drink', 'fly', 'give', 'know']
+};
+
+const PERSONAL_PROMPTS = {
+  be: {
+    past: ['I ___ at home at … yesterday. I was …', 'I was at home at seven yesterday. I was cooking dinner.', 'was'],
+    perfect: ['I’ve ___ at home since … today. So far, I’ve …', 'I’ve been at home since nine today. So far, I’ve answered a few emails.']
+  },
+  beat: {
+    past: ['The last time I ___ someone at …, I felt …', 'The last time I beat someone at chess, I felt proud.'],
+    perfect: ['I’ve ___ … at … before. We were …', 'I’ve beaten my brother at table tennis before. We were on holiday.']
+  },
+  become: {
+    past: ['I ___ friends with … when …', 'I became friends with my neighbour when we started walking our dogs together.'],
+    perfect: ['I’ve ___ friends with someone from … . We usually talk about …', 'I’ve become friends with someone from my English class. We usually talk about films.']
+  },
+  begin: {
+    past: ['I ___ to … last year because …', 'I began to draw last year because I wanted a relaxing hobby.'],
+    perfect: ['I’ve ___ to … more often recently because …', 'I’ve begun to draw more often recently because I find it relaxing.']
+  },
+  bend: {
+    past: ['I ___ my knees when I tried to …', 'I bent my knees when I tried to jump over a puddle.'],
+    perfect: ['I’ve ___ down to pick up … more than once today.', 'I’ve bent down to pick up my dog’s toy more than once today.']
+  },
+  bet: {
+    past: ['I ___ that … would win. In the end, …', 'I bet that my sister would win. In the end, my dad won the game.'],
+    perfect: ['I’ve ___ a friend that … . We’ll see who’s right.', 'I’ve bet a friend that it’ll rain this evening. We’ll see who’s right.']
+  },
+  bite: {
+    past: ['I ___ my tongue while I was eating …', 'I bit my tongue while I was eating toast.'],
+    perfect: ['I’ve ___ my tongue more than once while eating …', 'I’ve bitten my tongue more than once while eating too quickly.']
+  },
+  blow: {
+    past: ['The last time I ___ out candles, I was celebrating …', 'The last time I blew out candles, I was celebrating my birthday.'],
+    perfect: ['I’ve ___ up balloons for … before.', 'I’ve blown up balloons for a friend’s birthday before.']
+  },
+  break: {
+    past: ['I ___ … by accident when …', 'I broke a glass by accident when I was doing the dishes.'],
+    perfect: ['I’ve ___ … by accident before. It happened when …', 'I’ve broken a pencil by accident before. It happened when I tried to sharpen it.']
+  },
+  bring: {
+    past: ['On my last trip, I ___ … with me because …', 'On my last trip, I brought a book with me because I wanted to read on the train.'],
+    perfect: ['I’ve ___ … to a party or picnic before. I chose it because …', 'I’ve brought some food to a picnic before. I chose it because it was easy to share.']
+  },
+  draw: {
+    past: ['I last ___ a picture of … when …', 'I last drew a picture of my cat when I was waiting for a friend.'],
+    perfect: ['I’ve ___ a picture of … before. I did it for …', 'I’ve drawn a picture of a dog before. I did it for my little cousin.']
+  },
+  dream: {
+    past: ['When I was younger, I ___ of …', 'When I was younger, I dreamt of travelling the world.'],
+    perfect: ['I’ve always ___ of … . One day, I’d like to …', 'I’ve always dreamt of travelling the world. One day, I’d like to visit Japan.']
+  },
+  drink: {
+    past: ['This morning, I ___ … with my breakfast.', 'This morning, I drank tea with my breakfast.'],
+    perfect: ['I’ve ___ … today. I usually drink it when …', 'I’ve drunk tea today. I usually drink it when I need a break.']
+  },
+  drive: {
+    past: ['The last person who ___ me home was … . We were coming back from …', 'The last person who drove me home was my sister. We were coming back from a party.'],
+    perfect: ['… has ___ me home from … before.', 'My dad has driven me home from the station before.']
+  },
+  eat: {
+    past: ['The last time I went out for lunch, I ___ …', 'The last time I went out for lunch, I ate a sandwich.'],
+    perfect: ['I’ve ___ … for dinner more than once this week.', 'I’ve eaten pasta for dinner more than once this week.']
+  },
+  fall: {
+    past: ['Last night, I ___ asleep at about …', 'Last night, I fell asleep at about eleven.'],
+    perfect: ['I’ve ___ asleep while … before. I was really …', 'I’ve fallen asleep while watching a film before. I was really tired.']
+  },
+  feed: {
+    past: ['I ___ … when I visited … . I gave it …', 'I fed the cat when I visited my aunt. I gave it some cat food.'],
+    perfect: ['I’ve ___ the birds at … before. I gave them …', 'I’ve fed the birds in the park before. I gave them some seeds.']
+  },
+  feel: {
+    past: ['I ___ … the last time I had a day off.', 'I felt happy the last time I had a day off.'],
+    perfect: ['I’ve ___ … a lot recently because …', 'I’ve felt tired a lot recently because I haven’t slept well.']
+  },
+  fight: {
+    past: ['When I was younger, I sometimes ___ with … over …', 'When I was younger, I sometimes fought with my brother over the TV remote.'],
+    perfect: ['I’ve ___ with … over … before. In the end, …', 'I’ve fought with my cousin over a game before. In the end, we took turns.']
+  },
+  find: {
+    past: ['I once ___ my keys in … . I was …', 'I once found my keys in my coat pocket. I was about to give up looking.'],
+    perfect: ['I’ve ___ my keys in a strange place before. They were …', 'I’ve found my keys in a strange place before. They were under a cushion.']
+  },
+  fly: {
+    past: ['I ___ to … on a trip with …', 'I flew to Istanbul on a trip with my family.'],
+    perfect: ['I’ve never ___ to …, but I’d like to go there.', 'I’ve never flown to Edinburgh, but I’d like to go there.']
+  },
+  forget: {
+    past: ['The other day, I ___ to …, so …', 'The other day, I forgot to charge my phone, so it died on the way home.'],
+    perfect: ['I’ve ___ to … before. The last time it happened, …', 'I’ve forgotten to take my keys before. The last time it happened, I had to call my sister.']
+  },
+  forgive: {
+    past: ['I ___ … for … because …', 'I forgave my friend for being late because her bus didn’t come.'],
+    perfect: ['I’ve ___ someone for … before. We talked about it and …', 'I’ve forgiven someone for forgetting my birthday before. We talked about it and made plans to meet.']
+  },
+  freeze: {
+    past: ['I ___ some … last … so I could eat it later.', 'I froze some soup last Sunday so I could eat it later.'],
+    perfect: ['I’ve ___ … this week so I can make …', 'I’ve frozen some berries this week so I can make smoothies.']
+  },
+  get: {
+    past: ['I ___ a present from … on … . It was …', 'I got a present from my sister on my birthday. It was a book.'],
+    perfect: ['I’ve just ___ home from … . Now I’m going to …', 'I’ve just got home from work. Now I’m going to have a cup of tea.']
+  },
+  give: {
+    past: ['I ___ … a present for … . It was …', 'I gave my cousin a present for her birthday. It was a new notebook.'],
+    perfect: ['I’ve ___ … a hand with … this week.', 'I’ve given my neighbour a hand with her shopping this week.']
+  },
+  go: {
+    past: ['The last time I ___ shopping, I bought …', 'The last time I went shopping, I bought some oranges.'],
+    perfect: ['My … has ___ to … and is still there.', 'My sister has gone to the shops and is still there.']
+  },
+  grow: {
+    past: ['I ___ … in a pot last … .', 'I grew tomatoes in a pot last summer.'],
+    perfect: ['I’ve ___ … at home before. I used it in …', 'I’ve grown basil at home before. I used it in salads.']
+  },
+  hang: {
+    past: ['I last ___ out with … on … . We …', 'I last hung out with my friends on Saturday. We went for a walk.'],
+    perfect: ['I’ve ___ out with … this week. We …', 'I’ve hung out with my cousin this week. We watched a film together.']
+  },
+  have: {
+    past: ['I ___ … for breakfast today. I also …', 'I had porridge for breakfast today. I also drank coffee.'],
+    perfect: ['I’ve already ___ breakfast today. I ate …', 'I’ve already had breakfast today. I ate eggs and toast.']
+  },
+  hear: {
+    past: ['I ___ a strange noise in … the other day. It was …', 'I heard a strange noise in the kitchen the other day. It was my cat playing with a paper bag.'],
+    perfect: ['I’ve ___ the doorbell … times today.', 'I’ve heard the doorbell three times today.']
+  },
+  hide: {
+    past: ['I once ___ a present in … so …', 'I once hid a present under the bed so my sister wouldn’t find it.'],
+    perfect: ['I’ve ___ a present in … before. It was for …', 'I’ve hidden a present in the kitchen cupboard before. It was for my brother.']
+  },
+  hit: {
+    past: ['I ___ my head on … once. I was trying to …', 'I hit my head on a shelf once. I was trying to pick up my phone.'],
+    perfect: ['I’ve ___ my head on … before. I was …', 'I’ve hit my head on a low doorframe before. I was in a hurry.']
+  },
+  hold: {
+    past: ['The last time I ___ an umbrella, I was on my way to …', 'The last time I held an umbrella, I was on my way to the station.'],
+    perfect: ['I’ve ___ a cat before. It was …', 'I’ve held a cat before. It was warm and very sleepy.']
+  },
+  hurt: {
+    past: ['I ___ my … when I …', 'I hurt my ankle when I fell off my bike.'],
+    perfect: ['I’ve ___ my knee before. It happened when …', 'I’ve hurt my knee before. It happened when I was playing football.']
+  },
+  keep: {
+    past: ['I ___ a diary when … . I wrote about …', 'I kept a diary when I was twelve. I wrote about school and my friends.'],
+    perfect: ['I’ve ___ a diary for … . I usually write about …', 'I’ve kept a diary for two years. I usually write about my day.']
+  },
+  know: {
+    past: ['I ___ the answer to a question about … when …', 'I knew the answer to a question about a film when I took part in a quiz.'],
+    perfect: ['… and I have ___ each other for … . We first met …', 'My best friend and I have known each other for five years. We first met at school.']
+  },
+  lay: {
+    past: ['I ___ the table for … on … .', 'I laid the table for a family dinner on Sunday.'],
+    perfect: ['I’ve ___ the table for … before. I put out … plates.', 'I’ve laid the table for a party before. I put out eight plates.']
+  },
+  lead: {
+    past: ['I ___ the way to … because I knew …', 'I led the way to the café because I knew the quickest route.'],
+    perfect: ['I’ve ___ the way to … before. I knew the route because …', 'I’ve led the way to the library before. I knew the route because I went there a lot.']
+  },
+  learn: {
+    past: ['I ___ to … when I was …', 'I learnt to swim when I was eight.'],
+    perfect: ['I’ve ___ … new English words this week. One I can use is …', 'I’ve learnt five new English words this week. One I can use is “headphones”.']
+  }
+};
+
+
+const STUDENT_PREFIX = 'vslukh-irregular-verbs-student-v1:';
+const ACTIVE_STUDENT_KEY = 'vslukh-irregular-verbs-active-student-v1';
+const DEFAULT_STUDENT = 'default';
+const STUDENTS = new Map([[DEFAULT_STUDENT, { name: 'Без имени', progress: null, saved: false }]]);
+let activeStudent = DEFAULT_STUDENT;
+
+const studentSelect = document.querySelector('#student-select');
+const studentNotice = document.querySelector('#student-notice');
+const studentAdd = document.querySelector('#student-add-dialog');
+const studentName = document.querySelector('#student-name');
+const studentNameError = document.querySelector('#student-name-error');
+const studentDelete = document.querySelector('#student-delete-dialog');
+const studentDeleteButton = document.querySelector('#delete-student');
+
+function storedStudent(value) {
+  try {
+    const record = JSON.parse(value);
+    if (typeof record?.name !== 'string' || !record.name.trim()) return null;
+    return { name: record.name.slice(0, 40), progress: record.progress, saved: true };
+  } catch {
+    return null;
+  }
+}
+
+function snapshotProgress() {
+  const { part, mode, tense, speaking, forms, chunks, drill, interview, story, mistakes } = state;
+  return {
+    part, mode, tense, speaking,
+    forms: forms && {
+      ...forms,
+      questions: forms.questions.map(({ key, written, options }) => ({ key, written, options }))
+    },
+    chunks: chunks && {
+      deck: CHUNK_ROUNDS_BY_PART[part].indexOf(chunks.deck),
+      pairs: chunks.pairs.map(pair => pair.id),
+      endings: chunks.endings.map(pair => pair.id),
+      matched: [...chunks.matched],
+      selection: chunks.selection
+    },
+    drill: drill && { ...drill, verbs: drill.verbs.map(verb => verb.base) },
+    interview: interview && { ...interview, verbs: interview.verbs.map(verb => verb.base) },
+    story,
+    mistakes: [...mistakes]
+  };
+}
+
+function validIndex(value, last) {
+  return Number.isInteger(value) && value >= 0 && value <= last ? value : 0;
+}
+
+function restoreFormsRound(saved, pool) {
+  if (!Array.isArray(saved?.questions) || !saved.questions.length || saved.questions.length > 6) return null;
+  const questions = saved.questions.map(savedQuestion => {
+    const descriptor = decodeMistake(savedQuestion?.key);
+    if (!descriptor || !pool.includes(descriptor.verb)) return null;
+    const { verb, tense, cue } = descriptor;
+    const question = makeQuestion(verb, tense, cue, savedQuestion.written === true);
+    const { options } = savedQuestion;
+    if (!question.written && Array.isArray(options) && new Set(options).size === 3 && options.length === 3
+        && options.every(word => typeof word === 'string' && /^[a-z]{1,24}$/.test(word))
+        && options.filter(word => question.correct.includes(word)).length === 1) {
+      question.options = options;
+    }
+    return question;
+  });
+  if (questions.includes(null)) return null;
+
+  const index = validIndex(saved.index, questions.length);
+  const word = typeof saved.attempt?.word === 'string' ? saved.attempt.word.slice(0, 24) : '';
+  const attempt = questions[index] && word
+    ? { word, accepted: questions[index].correct.includes(word) }
+    : null;
+  return {
+    questions, index, attempt,
+    score: validIndex(saved.score, index + Number(!!attempt)),
+    review: saved.review === true
+  };
+}
+
+function restoreChunkRound(saved, part) {
+  if (!Number.isInteger(saved?.deck)) return null;
+  const deck = CHUNK_ROUNDS_BY_PART[part][saved.deck];
+  if (!deck || !Array.isArray(saved.pairs) || !Array.isArray(saved.endings)) return null;
+  const byId = new Map(pairsForDeck(deck, part).map(pair => [pair.id, pair]));
+  const validOrder = ids => ids.length === byId.size && new Set(ids).size === byId.size
+    && ids.every(id => byId.has(id));
+  if (!validOrder(saved.pairs) || !validOrder(saved.endings)) return null;
+
+  const matched = new Set(Array.isArray(saved.matched) ? saved.matched.filter(id => byId.has(id)) : []);
+  const pending = saved.selection;
+  const selection = pending && ['start', 'end'].includes(pending.side)
+    && byId.has(pending.id) && !matched.has(pending.id) ? pending : null;
+  return {
+    deck, matched, selection, feedback: null,
+    pairs: saved.pairs.map(id => byId.get(id)),
+    endings: saved.endings.map(id => byId.get(id))
+  };
+}
+
+function restoreSpokenRound(saved, pool, limit) {
+  if (!Array.isArray(saved?.verbs) || !saved.verbs.length || saved.verbs.length > limit) return null;
+  const verbs = saved.verbs.map(base => VERBS_BY_NAME.get(base));
+  if (new Set(verbs).size !== verbs.length || !verbs.every(verb => pool.includes(verb))) return null;
+  return {
+    verbs,
+    index: validIndex(saved.index, verbs.length),
+    revealed: saved.revealed === true
+  };
+}
+
+function restoreProgress(saved, useLegacyMistakes) {
+  const progress = newState();
+  if (!saved) {
+    if (useLegacyMistakes) progress.mistakes = loadMistakes();
+    return progress;
+  }
+
+  progress.part = validIndex(saved.part, MIXED);
+  if (['forms', 'chunks', 'drill', 'speech'].includes(saved.mode)) progress.mode = saved.mode;
+  if (saved.tense === 'perfect') progress.tense = 'perfect';
+  if (saved.speaking === 'story') progress.speaking = 'story';
+  if (Array.isArray(saved.mistakes)) progress.mistakes = new Set(saved.mistakes.filter(decodeMistake));
+
+  const pool = verbsInPart(progress.part);
+  progress.forms = restoreFormsRound(saved.forms, pool);
+  progress.chunks = restoreChunkRound(saved.chunks, progress.part);
+  progress.drill = restoreSpokenRound(saved.drill, pool, 5);
+  if (progress.drill) {
+    const { index, verbs } = progress.drill;
+    const answer = typeof saved.drill.answer === 'string' ? saved.drill.answer.slice(0, 24) : '';
+    progress.drill.answer = answer;
+    progress.drill.checked = typeof saved.drill.checked === 'boolean' && verbs[index] && answer.trim()
+      ? personalPrompt(verbs[index], progress.tense).accepted.includes(answer.trim().toLowerCase())
+      : null;
+  }
+  progress.interview = restoreSpokenRound(saved.interview, pool, 10);
+  if (progress.interview) progress.interview.support = saved.interview.support === true;
+  if (saved.story) {
+    progress.story = {
+      index: validIndex(saved.story.index, STORIES_BY_PART[progress.part].length - 1),
+      revealed: saved.story.revealed === true
+    };
+  }
+  return progress;
+}
+
+function saveStudentProgress() {
+  const student = STUDENTS.get(activeStudent);
+  if (!student) return;
+  student.progress = snapshotProgress();
+  const key = STUDENT_PREFIX + activeStudent;
+  try {
+    // A tab with an open exercise must not recreate a profile removed elsewhere.
+    if (student.saved && activeStudent !== DEFAULT_STUDENT && localStorage.getItem(key) === null) return;
+    localStorage.setItem(key, JSON.stringify({ name: student.name, progress: student.progress }));
+    student.saved = true;
+    studentNotice.hidden = true;
+  } catch {
+    studentNotice.textContent = 'Прогресс доступен, пока эта вкладка открыта.';
+    studentNotice.hidden = false;
+  }
+}
+
+function updateStudentList() {
+  const names = [...STUDENTS].filter(([id]) => id !== DEFAULT_STUDENT)
+    .sort(([, left], [, right]) => left.name.localeCompare(right.name, 'ru', { numeric: true }));
+  const options = names.map(([id, student]) => new Option(student.name, id));
+  studentSelect.replaceChildren(new Option(STUDENTS.get(DEFAULT_STUDENT).name, DEFAULT_STUDENT), ...options);
+  studentSelect.value = activeStudent;
+  studentDeleteButton.hidden = activeStudent === DEFAULT_STUDENT;
+}
+
+function openStudent(id) {
+  activeStudent = STUDENTS.has(id) ? id : DEFAULT_STUDENT;
+  const student = STUDENTS.get(activeStudent);
+  Object.assign(state, restoreProgress(student.progress, activeStudent === DEFAULT_STUDENT));
+  updateStudentList();
+  try {
+    localStorage.setItem(ACTIVE_STUDENT_KEY, activeStudent);
+  } catch {
+    // The active student is still kept in memory.
+  }
+  render();
+}
+
+function addStudent(name) {
+  const id = globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36) + Math.random().toString(36).slice(2);
+  STUDENTS.set(id, { name, progress: null, saved: false });
+  openStudent(id);
+}
+
+function removeStudent(id) {
+  const student = STUDENTS.get(id);
+  if (!student || id === DEFAULT_STUDENT) return false;
+  try {
+    localStorage.removeItem(STUDENT_PREFIX + id);
+  } catch {
+    if (student.saved) return false;
+  }
+  STUDENTS.delete(id);
+  if (activeStudent === id) openStudent(DEFAULT_STUDENT);
+  else updateStudentList();
+  return true;
+}
+
+function initializeStudentProfiles() {
+  let selected = DEFAULT_STUDENT;
+  try {
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index);
+      if (!key?.startsWith(STUDENT_PREFIX)) continue;
+      const student = storedStudent(localStorage.getItem(key));
+      if (student) STUDENTS.set(key.slice(STUDENT_PREFIX.length), student);
+    }
+    selected = localStorage.getItem(ACTIVE_STUDENT_KEY) ?? DEFAULT_STUDENT;
+  } catch {
+    // Profiles created in this tab remain available in memory.
+  }
+
+  studentSelect.addEventListener('change', () => openStudent(studentSelect.value));
+  document.querySelector('#add-student').addEventListener('click', () => {
+    studentName.value = '';
+    studentNameError.hidden = true;
+    studentAdd.showModal();
+    studentName.focus();
+  });
+  document.querySelector('#student-add-cancel').addEventListener('click', () => studentAdd.close());
+  studentName.addEventListener('input', () => { studentNameError.hidden = true; });
+  document.querySelector('#student-add-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const name = studentName.value.trim().replace(/\s+/g, ' ');
+    const duplicate = [...STUDENTS.values()].some(student => student.name.toLowerCase() === name.toLowerCase());
+    if (!name || duplicate) {
+      studentNameError.textContent = duplicate ? 'Это имя уже есть. Введи другое имя или псевдоним.' : 'Введи имя ученика.';
+      studentNameError.hidden = false;
+      studentName.focus();
+      return;
+    }
+    studentAdd.close();
+    addStudent(name);
+    studentSelect.focus();
+  });
+
+  let deleteId = null;
+  const deleteError = document.querySelector('#student-delete-error');
+  studentDeleteButton.addEventListener('click', () => {
+    if (activeStudent === DEFAULT_STUDENT) return;
+    deleteId = activeStudent;
+    document.querySelector('#student-delete-name').textContent = STUDENTS.get(deleteId).name;
+    deleteError.hidden = true;
+    studentDelete.showModal();
+    document.querySelector('#student-delete-cancel').focus();
+  });
+  document.querySelector('#student-delete-confirm').addEventListener('click', () => {
+    if (STUDENTS.has(deleteId) && !removeStudent(deleteId)) {
+      deleteError.hidden = false;
+      return;
+    }
+    studentDelete.close();
+    studentSelect.focus();
+  });
+
+  window.addEventListener('storage', event => {
+    if (!event.key?.startsWith(STUDENT_PREFIX)) return;
+    const id = event.key.slice(STUDENT_PREFIX.length);
+    const student = storedStudent(event.newValue);
+    if (student && id !== activeStudent) STUDENTS.set(id, student);
+    if (!student && id !== DEFAULT_STUDENT) {
+      STUDENTS.delete(id);
+      if (id === activeStudent) openStudent(DEFAULT_STUDENT);
+    }
+    updateStudentList();
+  });
+
+  openStudent(selected);
+}
+
 
 const MIXED = PARTS.length;
 const ALL_VERBS = PARTS.flat();
@@ -1680,17 +2263,22 @@ const bank = document.querySelector('#bank-dialog');
 const bankSearch = document.querySelector('#bank-search');
 const bankPart = document.querySelector('#bank-part');
 
-const state = {
-  part: 0,
-  mode: 'forms',
-  tense: 'past',
-  speaking: 'interview',
-  forms: null,
-  drill: null,
-  interview: null,
-  story: null,
-  mistakes: loadMistakes()
-};
+function newState() {
+  return {
+    part: 0,
+    mode: 'forms',
+    tense: 'past',
+    speaking: 'interview',
+    forms: null,
+    chunks: null,
+    drill: null,
+    interview: null,
+    story: null,
+    mistakes: new Set()
+  };
+}
+
+const state = newState();
 
 function loadMistakes() {
   try {
@@ -1704,11 +2292,6 @@ function loadMistakes() {
 function updateMistakes(key, correct) {
   if (correct) state.mistakes.delete(key);
   else state.mistakes.add(key);
-  try {
-    localStorage.setItem(MISTAKES_KEY, JSON.stringify([...state.mistakes]));
-  } catch {
-    // The mistakes list still works during the current session.
-  }
 }
 
 function decodeMistake(key) {
@@ -1773,15 +2356,18 @@ function initializePacks() {
   `).join('');
 }
 
-function progress(index, length, label, completed = false) {
-  const position = index + 1;
-  const percent = 100 * (index + Number(completed)) / length;
+function progressMeter(caption, completed, total) {
+  const percent = 100 * completed / total;
   return `
     <div class="progress-area">
-      <span class="progress-caption">${label} ${position} из ${length}</span>
+      <span class="progress-caption">${caption}</span>
       <span class="progress-bar" aria-hidden="true"><span style="width: ${percent}%"></span></span>
     </div>
   `;
+}
+
+function progress(index, length, label, completed = false) {
+  return progressMeter(`${label} ${index + 1} из ${length}`, index + Number(completed), length);
 }
 
 function mainButton(action, label, primary = false, extraAttributes = '') {
@@ -1863,11 +2449,11 @@ function renderForms() {
       <div class="activity-top"><h2>${round.review ? 'Повторение' : 'Формы и спеллинг'}</h2></div>
       <div class="result-card">
         <h3 id="task-title" tabindex="-1">${round.score} из ${round.questions.length} верно</h3>
-        <p>${review ? `Можно вернуться к формам, которые вызвали трудности.` : 'Переходи к дриллу и произнеси формы в целых фразах.'}</p>
+        <p>${review ? `Можно вернуться к формам, которые вызвали трудности.` : 'Перейди к заданию «О себе» и используй эти формы в личных примерах.'}</p>
         <div class="action-row">
-          ${review ? mainButton('review', 'Повторить ошибки', true) : mainButton('to-drill', 'Перейти к дриллу', true)}
+          ${review ? mainButton('review', 'Повторить ошибки', true) : mainButton('to-drill', 'К заданию «О себе»', true)}
           ${mainButton('form-restart', 'Новый раунд')}
-          ${review ? mainButton('to-drill', 'Перейти к дриллу') : ''}
+          ${review ? mainButton('to-drill', 'К заданию «О себе»') : ''}
         </div>
       </div>`;
   }
@@ -1918,59 +2504,196 @@ function renderForms() {
   `;
 }
 
+function splitChunk(verb, [phrase, translation]) {
+  const multiwordStart = /^(I bet|bend down|blow out|blow up|dream about|dream of|fall out of|fall off|fight with|fight over|fight for|hang out) /;
+  const start = phrase.match(multiwordStart)?.[1] ?? phrase.split(' ')[0];
+  return { id: verb.base, start, end: phrase.slice(start.length + 1), phrase, translation };
+}
+
+function pairsForDeck(deck, part) {
+  const chunks = verbsInPart(part).flatMap(verb => verb.chunks.map(chunk => splitChunk(verb, chunk)));
+  return deck.map(phrase => chunks.find(chunk => chunk.phrase === phrase));
+}
+
+function newChunkRound(previousDeck) {
+  const [deck] = shuffle(CHUNK_ROUNDS_BY_PART[state.part].filter(deck => deck !== previousDeck));
+  const pairs = shuffle(pairsForDeck(deck, state.part));
+  const endings = shuffle(pairs);
+  if (endings.every((pair, index) => pair === pairs[index])) endings.push(endings.shift());
+  return { deck, pairs, endings, selection: null, matched: new Set(), feedback: null };
+}
+
+function phraseWithTranslation(pair) {
+  return `<span class="match-text" lang="en">${pair.phrase}</span>
+    <span class="match-meaning">${pair.translation}</span>`;
+}
+
+function chunkCard(pair, side, round) {
+  const matched = round.matched.has(pair.id);
+  const selected = round.selection?.id === pair.id && round.selection.side === side;
+  const wrong = round.feedback?.wrongId === pair.id && round.feedback.wrongSide === side;
+  return `
+    <button type="button" class="button button-outline match-card${wrong ? ' match-wrong' : ''}"
+      data-action="match-pick" data-side="${side}" data-value="${pair.id}"
+      aria-pressed="${selected}" ${matched ? 'disabled' : ''}>
+      <span>
+        ${matched && side === 'start'
+          ? phraseWithTranslation(pair)
+          : `<span class="match-text" lang="en">${pair[side]}</span>`}
+      </span>
+      ${matched ? '<span class="match-check" aria-label="Пара собрана">✓</span>' : ''}
+    </button>`;
+}
+
+function renderChunkMatching() {
+  const round = state.chunks ??= newChunkRound();
+  const total = round.pairs.length;
+  const count = round.matched.size;
+
+  if (count === total) {
+    return `
+      <div class="activity-top"><h2>Соедини части фразы</h2></div>
+      <div class="result-card">
+        <h3 id="task-title" tabindex="-1">Собрано ${count} из ${total} пар</h3>
+        <ul class="match-results">
+          ${round.pairs.map(pair => `<li>${phraseWithTranslation(pair)}</li>`).join('')}
+        </ul>
+        <p>Выбери две фразы и составь с каждой по предложению о себе, знакомом человеке или Томе.</p>
+        <div class="action-row">
+          ${mainButton('match-restart', 'Новые пары', true)}
+          ${mainButton('to-drill', 'К заданию «О себе»')}
+        </div>
+      </div>`;
+  }
+
+  const feedback = round.feedback?.phrase
+    ? `<div class="match-announcement" role="status" lang="en">${round.feedback.phrase}</div>`
+    : round.feedback?.wrongId
+      ? '<div class="answer-box error" role="status">Попробуй другую карточку.</div>'
+      : '';
+
+  return `
+    <div class="activity-top">
+      <h2 id="task-title" tabindex="-1">Соедини части фразы</h2>
+      <p>Соедини начало и продолжение. Перевод появится под собранной фразой.</p>
+    </div>
+    ${progressMeter(`Собрано ${count} из ${total}`, count, total)}
+    <div class="match-grid">
+      <div class="match-column" role="group" aria-labelledby="match-start-title">
+        <h3 id="match-start-title">Начало</h3>
+        ${round.pairs.map(pair => chunkCard(pair, 'start', round)).join('')}
+      </div>
+      <div class="match-column" role="group" aria-labelledby="match-end-title">
+        <h3 id="match-end-title">Продолжение</h3>
+        ${round.endings.map(pair => chunkCard(pair, 'end', round)).join('')}
+      </div>
+    </div>
+    ${feedback}`;
+}
+
+function selectChunk(button) {
+  const round = state.chunks;
+  const { side, value: id } = button.dataset;
+  if (round.matched.has(id)) return;
+  const first = round.selection;
+  let focus = `[data-action="match-pick"][data-side="${side}"][data-value="${id}"]`;
+
+  if (!first || first.side === side) {
+    round.selection = first?.id === id ? null : { side, id };
+    round.feedback = null;
+  } else if (first.id === id) {
+    round.matched.add(id);
+    round.selection = null;
+    round.feedback = { phrase: round.pairs.find(pair => pair.id === id).phrase };
+    focus = round.matched.size === round.pairs.length ? '#task-title' : '.match-card:not(:disabled)';
+  } else {
+    round.feedback = { wrongSide: side, wrongId: id };
+  }
+
+  render(focus);
+}
+
 function newSpokenRound(limit) {
   return { verbs: pickVerbs(limit), index: 0, revealed: false, support: false };
 }
 
+function newPersonalRound(previous) {
+  const versions = verbsInPart(state.part);
+  const verbs = state.part === MIXED && !previous
+    ? MIXED_PERSONAL_VERBS[state.tense].map(base => VERBS_BY_NAME.get(base))
+    : pickVerbs(versions.length).filter(verb => !previous?.verbs.includes(verb)).slice(0, 5);
+  return { verbs, index: 0, answer: '', checked: null, revealed: false };
+}
+
+function personalPrompt(verb, tense = state.tense) {
+  const [sentence, model, form] = PERSONAL_PROMPTS[verb.base][tense];
+  return { sentence, model, accepted: form ? [form] : verb[tense] };
+}
+
+function checkPersonalAnswer(value) {
+  const round = state.drill;
+  const word = value.trim();
+  if (!word) return;
+  const { accepted } = personalPrompt(round.verbs[round.index]);
+  round.answer = word;
+  round.checked = accepted.includes(word.toLowerCase());
+  render(round.checked ? '#personal-feedback' : '#personal-answer');
+}
+
 function renderDrill() {
-  const round = state.drill ??= newSpokenRound(10);
+  const round = state.drill ??= newPersonalRound();
   const verb = round.verbs[round.index];
-  const selectingTense = selector('Время для дрилла', 'drill-tense', [
+  const tense = selector('Время для упражнения', 'drill-tense', [
     ['past', 'Past Simple'], ['perfect', 'Present Perfect']
   ], state.tense);
 
   const header = `
-    <div class="activity-top split">
-      <div><h2>Устный дрилл</h2><p>Скажи две фразы вслух с формой ${state.tense === 'past' ? 'V2' : 'V3'}.</p></div>
-      ${selectingTense}
-    </div>`;
+    <div class="activity-top">
+      <h2 ${verb ? 'id="task-title" tabindex="-1"' : ''} lang="en">Fill in the gaps and make the sentences true for you</h2>
+      ${verb ? '<p lang="en">Choose three sentences. Put the verbs in the correct form, replace … with your own details and say the full sentences aloud.</p>' : ''}
+    </div>
+    <div class="personal-tense">${tense}</div>`;
 
   if (!verb) {
     return `${header}
       <div class="result-card">
-        <h3 id="task-title" tabindex="-1">Дрилл завершён</h3>
-        <p>Теперь используй эти глаголы в разговоре или истории.</p>
-        <div class="action-row">${mainButton('to-speech', 'Перейти к разговору', true)}${mainButton('drill-restart', 'Новый дрилл')}</div>
+        <h3 id="task-title" tabindex="-1">Раунд завершён</h3>
+        <div class="action-row">
+          ${mainButton('drill-restart', 'Новые фразы', true)}
+          ${mainButton('to-speech', 'Перейти к разговору')}
+        </div>
       </div>`;
   }
 
-  const cues = LESSONS[verb.base][state.tense];
+  const prompt = personalPrompt(verb);
+  const [before, after] = prompt.sentence.split('___');
+  const feedbackClass = round.checked === null ? '' : round.checked ? 'success' : 'error';
   return `${header}
-    ${progress(round.index, round.verbs.length, 'Карточка')}
-    <div class="prompt">
-      <h3 class="drill-title" id="task-title" tabindex="-1">
-        <strong lang="en">${verb.base}</strong><span>${verb.meaning}</span>
-      </h3>
-      <ol class="cues" lang="en">
-        ${cues.map(cue => `<li><span>${cue[0]}</span><span aria-hidden="true">/</span>
-          <strong>${verb.base}</strong><span aria-hidden="true">/</span><span>${cue[1]}</span></li>`).join('')}
-      </ol>
-    </div>
-    <div class="answer-box" id="drill-answers" ${round.revealed ? '' : 'hidden'}>
-      <strong>Ответы для самопроверки</strong>
-      <ol class="model-list" lang="en">
-        ${cues.map(cue => `<li>${formatSentence(cue, `<strong>${cue[2] ?? verb[state.tense][0]}</strong>`)}</li>`).join('')}
-      </ol>
-      ${verb[state.tense].length > 1 && verb.base !== 'be'
-        ? `<p class="after-note">Допустимые варианты формы <span lang="en">${verb[state.tense].join(' / ')}</span>.</p>`
-        : ''}
-    </div>
-    <p class="repeat-note">Поменяй одну деталь и скажи одну из фраз ещё раз.</p>
-    <div class="action-row">
-      ${mainButton('drill-reveal', round.revealed ? 'Скрыть ответы' : 'Показать ответы', !round.revealed,
-        `aria-expanded="${round.revealed}" aria-controls="drill-answers"`)}
-      ${mainButton('drill-next', round.index + 1 === round.verbs.length ? 'Завершить дрилл' : 'Следующая карточка', round.revealed)}
-    </div>`;
+    ${progress(round.index, round.verbs.length, 'Фраза')}
+    <form id="personal-form">
+      <div class="prompt">
+        <p class="sentence personal-sentence" lang="en">${before}<input id="personal-answer" type="text"
+          lang="en" aria-label="Форма глагола ${verb.base}" ${round.checked === false ? 'aria-invalid="true"' : ''}
+          class="personal-gap" value="${escapeHtml(round.answer)}" maxlength="24" autocomplete="off"
+          autocapitalize="off" autocorrect="off" spellcheck="false" required>
+          <span class="personal-base">(${verb.base})</span>${after}</p>
+      </div>
+      <p class="answer-box ${feedbackClass}" id="personal-feedback" role="status" tabindex="-1"
+        ${round.checked === null ? 'hidden' : ''}>${round.checked ? 'Верная форма.' : 'Попробуй ещё раз.'}</p>
+      <div class="answer-box" id="personal-example" ${round.revealed ? '' : 'hidden'}>
+        <p><strong>Пример ответа</strong></p>
+        <p lang="en">${prompt.model}</p>
+        ${prompt.accepted.length > 1
+          ? `<p class="after-note">Подходят обе формы <span lang="en">${prompt.accepted.join(' / ')}</span>.</p>`
+          : ''}
+      </div>
+      <div class="action-row">
+        <button type="submit" class="button button-primary">Проверить форму</button>
+        ${mainButton('drill-reveal', round.revealed ? 'Скрыть пример' : 'Показать пример', false,
+          `aria-expanded="${round.revealed}" aria-controls="personal-example"`)}
+        ${mainButton('drill-next', round.index + 1 === round.verbs.length ? 'Завершить раунд' : 'Следующая фраза')}
+      </div>
+    </form>`;
 }
 
 function renderSpeech() {
@@ -2061,8 +2784,9 @@ function render(focusSelector) {
   reviewButton.hidden = pending === 0;
   document.querySelector('#review-count').textContent = pending;
 
-  const renderMode = { forms: renderForms, drill: renderDrill, speech: renderSpeech };
+  const renderMode = { forms: renderForms, chunks: renderChunkMatching, drill: renderDrill, speech: renderSpeech };
   activity.innerHTML = renderMode[state.mode]();
+  saveStudentProgress();
   if (focusSelector) activity.querySelector(focusSelector)?.focus({ preventScroll: true });
 }
 
@@ -2070,6 +2794,7 @@ function switchPart(index) {
   if (state.part === index) return;
   state.part = index;
   state.forms = null;
+  state.chunks = null;
   state.drill = null;
   state.interview = null;
   state.story = null;
@@ -2091,6 +2816,11 @@ function startReview() {
 
 const actions = {
   choose(button) { checkAnswer(button.dataset.value); },
+  'match-pick': selectChunk,
+  'match-restart'() {
+    state.chunks = newChunkRound(state.chunks?.deck);
+    render('#task-title');
+  },
   review() { startReview(); },
   'form-next'() {
     state.forms.index += 1;
@@ -2117,10 +2847,12 @@ const actions = {
   },
   'drill-next'() {
     advance(state.drill);
+    state.drill.answer = '';
+    state.drill.checked = null;
     render('#task-title');
   },
   'drill-restart'() {
-    state.drill = null;
+    state.drill = newPersonalRound(state.drill);
     render('#task-title');
   },
   'to-speech'() {
@@ -2198,10 +2930,23 @@ activity.addEventListener('click', event => {
   const button = event.target.closest('[data-action]');
   if (button) actions[button.dataset.action](button);
 });
+activity.addEventListener('input', event => {
+  if (event.target.id !== 'personal-answer') return;
+  const round = state.drill;
+  round.answer = event.target.value;
+  if (round.checked !== null) {
+    round.checked = null;
+    event.target.removeAttribute('aria-invalid');
+    activity.querySelector('#personal-feedback').hidden = true;
+  }
+  saveStudentProgress();
+});
 activity.addEventListener('submit', event => {
-  if (event.target.id !== 'spell-form') return;
+  const checks = { 'spell-form': checkAnswer, 'personal-form': checkPersonalAnswer };
+  const check = checks[event.target.id];
+  if (!check) return;
   event.preventDefault();
-  checkAnswer(event.target.querySelector('input').value);
+  check(event.target.querySelector('input').value);
 });
 
 reviewButton.addEventListener('click', startReview);
@@ -2217,7 +2962,7 @@ bankSearch.addEventListener('input', renderBank);
 bankPart.addEventListener('change', renderBank);
 
 initializePacks();
-render();
+initializeStudentProfiles();
 
 </script>
 </body>
